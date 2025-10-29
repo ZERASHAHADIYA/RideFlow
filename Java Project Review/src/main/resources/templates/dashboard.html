@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - RideFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script th:src="@{/js/main.js}" defer></script>
+</head>
+<body>
+    <nav class="navbar fade-in">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-route"></i> RideFlow
+            </div>
+            <ul class="nav-links">
+                <li><a th:href="@{/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li th:if="${user.role.name() == 'USER'}"><a th:href="@{/booking/new}"><i class="fas fa-plus-circle"></i> New Ride</a></li>
+                <li><a th:href="@{/booking/history}"><i class="fas fa-history"></i> My Journeys</a></li>
+                <li th:if="${user.role.name() == 'DRIVER'}"><a th:href="@{/booking/pending}"><i class="fas fa-clock"></i> Ride Requests</a></li>
+                <li th:if="${user.role.name() == 'ADMIN'}"><a th:href="@{/feedback/all}"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+                <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> Sign Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card fade-in">
+            <div class="card-header">
+                <h1 class="card-title">
+                    <i class="fas fa-user-astronaut"></i> 
+                    Welcome back, <span th:text="${user.name}" class="gradient-text"></span>!
+                </h1>
+                <p style="font-size: 1.1rem; color: #718096; margin-top: 1rem;">
+                    Access Level: <span th:text="${user.role}" class="status status-accepted"></span>
+                </p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- User Dashboard -->
+            <div th:if="${user.role.name() == 'USER'}" class="dashboard-card fade-in">
+                <div class="dashboard-icon">
+                    <i class="fas fa-rocket" style="color: #48bb78;"></i>
+                </div>
+                <h3>Launch New Journey</h3>
+                <p>Initiate your next ride with our intelligent booking system</p>
+                <a th:href="@{/booking/new}" class="btn btn-success"><i class="fas fa-paper-plane"></i> Start Ride</a>
+            </div>
+
+            <div class="dashboard-card fade-in">
+                <div class="dashboard-icon">
+                    <i class="fas fa-map-marked-alt" style="color: #f093fb;"></i>
+                </div>
+                <h3>Journey Archive</h3>
+                <p>Explore your complete travel history and trip analytics</p>
+                <a th:href="@{/booking/history}" class="btn btn-primary"><i class="fas fa-search"></i> Explore History</a>
+            </div>
+
+            <!-- Driver Dashboard -->
+            <div th:if="${user.role.name() == 'DRIVER'}" class="dashboard-card fade-in">
+                <div class="dashboard-icon">
+                    <i class="fas fa-bell" style="color: #f59e0b;"></i>
+                </div>
+                <h3>Active Requests</h3>
+                <p>Manage incoming ride requests and optimize your route</p>
+                <a th:href="@{/booking/pending}" class="btn btn-primary"><i class="fas fa-tasks"></i> Manage Requests</a>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div th:if="${user.role.name() == 'ADMIN'}" class="dashboard-card fade-in">
+                <div class="dashboard-icon">
+                    <i class="fas fa-analytics" style="color: #3b82f6;"></i>
+                </div>
+                <h3>System Analytics</h3>
+                <p>Monitor platform performance and customer satisfaction metrics</p>
+                <a th:href="@{/feedback/all}" class="btn btn-primary"><i class="fas fa-chart-line"></i> View Analytics</a>
+            </div>
+
+            <div class="dashboard-card fade-in">
+                <div class="dashboard-icon">
+                    <i class="fas fa-user-edit" style="color: #718096;"></i>
+                </div>
+                <h3>Account Management</h3>
+                <p>Customize your profile and account preferences</p>
+                <button class="btn btn-secondary"><i class="fas fa-cog"></i> Coming Soon</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

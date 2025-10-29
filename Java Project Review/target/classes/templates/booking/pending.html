@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Rides - Cab Booking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-taxi"></i> CabBook
+            </div>
+            <ul class="nav-links">
+                <li><a th:href="@{/dashboard}">Dashboard</a></li>
+                <li><a th:href="@{/booking/history}">My Rides</a></li>
+                <li><a th:href="@{/logout}">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-clock"></i> Pending Ride Requests</h2>
+            </div>
+            
+            <div th:if="${bookings.empty}" style="text-align: center; padding: 2rem;">
+                <i class="fas fa-hourglass-half" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                <h3>No pending requests</h3>
+                <p>There are no ride requests waiting for acceptance.</p>
+            </div>
+            
+            <div th:if="${!bookings.empty}">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-hashtag"></i> ID</th>
+                            <th><i class="fas fa-user"></i> Customer</th>
+                            <th><i class="fas fa-map-marker-alt"></i> Pickup</th>
+                            <th><i class="fas fa-flag-checkered"></i> Drop</th>
+                            <th><i class="fas fa-route"></i> Distance</th>
+                            <th><i class="fas fa-rupee-sign"></i> Fare</th>
+                            <th><i class="fas fa-calendar"></i> Requested</th>
+                            <th><i class="fas fa-cogs"></i> Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="booking : ${bookings}">
+                            <td th:text="${booking.id}"></td>
+                            <td th:text="${booking.user.name}"></td>
+                            <td th:text="${booking.pickupLocation}"></td>
+                            <td th:text="${booking.dropLocation}"></td>
+                            <td th:text="${booking.distance} + ' km'"></td>
+                            <td th:text="'₹' + ${booking.fare}"></td>
+                            <td th:text="${#temporals.format(booking.bookingTime, 'dd-MM-yyyy HH:mm')}"></td>
+                            <td>
+                                <form th:action="@{/booking/accept/{id}(id=${booking.id})}" method="post" style="display: inline;">
+                                    <button type="submit" class="btn btn-success" style="padding: 5px 15px; font-size: 0.9rem;">
+                                        <i class="fas fa-check"></i> Accept
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

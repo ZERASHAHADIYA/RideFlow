@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Your Journey - RideFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar fade-in">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-route"></i> RideFlow
+            </div>
+            <ul class="nav-links">
+                <li><a th:href="@{/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a th:href="@{/booking/history}"><i class="fas fa-history"></i> My Journeys</a></li>
+                <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> Sign Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card fade-in" style="max-width: 700px; margin: 3rem auto;">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-route"></i> Plan Your Journey</h2>
+                <p style="color: #718096; margin-top: 0.5rem;">Configure your ride preferences and get instant pricing</p>
+            </div>
+            
+            <form th:action="@{/booking/create}" method="post" th:object="${booking}">
+                <div class="form-group">
+                    <label class="form-label" for="pickupLocation">
+                        <i class="fas fa-location-arrow"></i> Departure Point
+                    </label>
+                    <input type="text" id="pickupLocation" th:field="*{pickupLocation}" 
+                           class="form-input" placeholder="Enter your pickup location" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="dropLocation">
+                        <i class="fas fa-map-pin"></i> Destination
+                    </label>
+                    <input type="text" id="dropLocation" th:field="*{dropLocation}" 
+                           class="form-input" placeholder="Where would you like to go?" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="distance">
+                        <i class="fas fa-road"></i> Journey Distance (kilometers)
+                    </label>
+                    <input type="number" id="distance" name="distance" step="0.1" min="0.1"
+                           class="form-input" placeholder="Estimated travel distance" required>
+                </div>
+                
+                <div class="form-group">
+                    <div style="background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%); padding: 24px; border-radius: 20px; margin-bottom: 20px; border: 1px solid rgba(240, 147, 251, 0.1);">
+                        <h4 style="color: #2d3748; margin-bottom: 1rem;"><i class="fas fa-brain"></i> Smart Pricing Engine</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                            <div style="text-align: center;">
+                                <p style="color: #718096; font-size: 0.9rem;">Base Rate</p>
+                                <p style="font-weight: 700; color: #2d3748;">₹50</p>
+                            </div>
+                            <div style="text-align: center;">
+                                <p style="color: #718096; font-size: 0.9rem;">Per Kilometer</p>
+                                <p style="font-weight: 700; color: #2d3748;">₹15</p>
+                            </div>
+                        </div>
+                        <div style="background: rgba(240, 147, 251, 0.1); padding: 16px; border-radius: 12px; text-align: center;">
+                            <p id="estimatedFare" style="color: #f093fb; font-weight: 700; font-size: 1.1rem;">
+                                Configure distance for instant pricing
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full pulse">
+                    <i class="fas fa-paper-plane"></i> Confirm Booking
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('distance').addEventListener('input', function() {
+            const distance = parseFloat(this.value) || 0;
+            const baseFare = 50;
+            const perKmRate = 15;
+            const estimatedFare = baseFare + (distance * perKmRate);
+            
+            const fareElement = document.getElementById('estimatedFare');
+            if (distance > 0) {
+                fareElement.innerHTML = `
+                    <i class="fas fa-rupee-sign"></i> ₹${estimatedFare.toFixed(2)}
+                    <br><small style="font-size: 0.85rem; opacity: 0.8;">Estimated Total Fare</small>
+                `;
+                fareElement.style.color = '#48bb78';
+            } else {
+                fareElement.textContent = 'Configure distance for instant pricing';
+                fareElement.style.color = '#f093fb';
+            }
+        });
+    </script>
+</body>
+</html>

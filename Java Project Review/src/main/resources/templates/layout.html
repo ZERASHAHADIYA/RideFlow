@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} ?: 'Cab Booking System'">Cab Booking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar" th:if="${showNav != false}">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-taxi"></i> CabBook
+            </div>
+            <ul class="nav-links">
+                <li><a th:href="@{/}">Home</a></li>
+                <li th:if="${session.user == null}"><a th:href="@{/login}">Login</a></li>
+                <li th:if="${session.user == null}"><a th:href="@{/register}">Register</a></li>
+                <li th:if="${session.user != null}"><a th:href="@{/dashboard}">Dashboard</a></li>
+                <li th:if="${session.user != null && session.user.role.name() == 'USER'}"><a th:href="@{/booking/new}">Book Ride</a></li>
+                <li th:if="${session.user != null}"><a th:href="@{/booking/history}">My Rides</a></li>
+                <li th:if="${session.user != null && session.user.role.name() == 'DRIVER'}"><a th:href="@{/booking/pending}">Pending Rides</a></li>
+                <li th:if="${session.user != null}"><a th:href="@{/logout}">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main th:fragment="content">
+        <!-- Content will be inserted here -->
+    </main>
+    
+    <script th:src="@{/js/main.js}"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate Your Ride - Cab Booking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-taxi"></i> CabBook
+            </div>
+            <ul class="nav-links">
+                <li><a th:href="@{/dashboard}">Dashboard</a></li>
+                <li><a th:href="@{/booking/history}">My Rides</a></li>
+                <li><a th:href="@{/logout}">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card" style="max-width: 600px; margin: 2rem auto;">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-star"></i> Rate Your Ride</h2>
+            </div>
+            
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h4><i class="fas fa-info-circle"></i> Ride Details</h4>
+                <p><strong>From:</strong> <span th:text="${booking.pickupLocation}"></span></p>
+                <p><strong>To:</strong> <span th:text="${booking.dropLocation}"></span></p>
+                <p><strong>Distance:</strong> <span th:text="${booking.distance} + ' km'"></span></p>
+                <p><strong>Fare:</strong> ₹<span th:text="${booking.fare}"></span></p>
+                <p><strong>Driver:</strong> <span th:text="${booking.driver?.name ?: 'N/A'}"></span></p>
+            </div>
+            
+            <form th:action="@{/feedback/submit}" method="post" th:object="${feedback}">
+                <input type="hidden" name="bookingId" th:value="${booking.id}">
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-star"></i> Rating (1-5 stars)
+                    </label>
+                    <div class="rating-container" style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <label style="cursor: pointer;">
+                            <input type="radio" name="rating" value="1" style="display: none;">
+                            <i class="fas fa-star rating-star" data-rating="1"></i>
+                        </label>
+                        <label style="cursor: pointer;">
+                            <input type="radio" name="rating" value="2" style="display: none;">
+                            <i class="fas fa-star rating-star" data-rating="2"></i>
+                        </label>
+                        <label style="cursor: pointer;">
+                            <input type="radio" name="rating" value="3" style="display: none;">
+                            <i class="fas fa-star rating-star" data-rating="3"></i>
+                        </label>
+                        <label style="cursor: pointer;">
+                            <input type="radio" name="rating" value="4" style="display: none;">
+                            <i class="fas fa-star rating-star" data-rating="4"></i>
+                        </label>
+                        <label style="cursor: pointer;">
+                            <input type="radio" name="rating" value="5" style="display: none;">
+                            <i class="fas fa-star rating-star" data-rating="5"></i>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="comment">
+                        <i class="fas fa-comment"></i> Comments (Optional)
+                    </label>
+                    <textarea id="comment" th:field="*{comment}" class="form-input" rows="4" 
+                              placeholder="Share your experience with this ride..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-paper-plane"></i> Submit Feedback
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const stars = document.querySelectorAll('.rating-star');
+        const ratingInputs = document.querySelectorAll('input[name="rating"]');
+        
+        stars.forEach((star, index) => {
+            star.addEventListener('click', () => {
+                const rating = index + 1;
+                ratingInputs[index].checked = true;
+                
+                stars.forEach((s, i) => {
+                    if (i < rating) {
+                        s.style.color = '#ffc107';
+                    } else {
+                        s.style.color = '#e9ecef';
+                    }
+                });
+            });
+            
+            star.addEventListener('mouseover', () => {
+                const rating = index + 1;
+                stars.forEach((s, i) => {
+                    if (i < rating) {
+                        s.style.color = '#ffc107';
+                    } else {
+                        s.style.color = '#e9ecef';
+                    }
+                });
+            });
+        });
+        
+        document.querySelector('.rating-container').addEventListener('mouseleave', () => {
+            const checkedInput = document.querySelector('input[name="rating"]:checked');
+            if (checkedInput) {
+                const rating = parseInt(checkedInput.value);
+                stars.forEach((s, i) => {
+                    if (i < rating) {
+                        s.style.color = '#ffc107';
+                    } else {
+                        s.style.color = '#e9ecef';
+                    }
+                });
+            } else {
+                stars.forEach(s => s.style.color = '#e9ecef');
+            }
+        });
+        
+        // Initialize star colors
+        stars.forEach(s => s.style.color = '#e9ecef');
+    </script>
+</body>
+</html>

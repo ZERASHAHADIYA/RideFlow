@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Access - RideFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script th:src="@{/js/main.js}" defer></script>
+</head>
+<body>
+    <nav class="navbar fade-in">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-route"></i> RideFlow
+            </div>
+            <ul class="nav-links">
+                <li><a th:href="@{/}"><i class="fas fa-home"></i> Home</a></li>
+                <li><a th:href="@{/register}"><i class="fas fa-user-plus"></i> Join Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card fade-in" style="max-width: 450px; margin: 3rem auto;">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-user-circle"></i> Member Access</h2>
+                <p style="color: #718096; margin-top: 0.5rem;">Welcome back to RideFlow</p>
+            </div>
+            
+            <div th:if="${error}" class="alert alert-error">
+                <i class="fas fa-exclamation-circle"></i> <span th:text="${error}"></span>
+            </div>
+            
+            <div th:if="${success}" class="alert alert-success">
+                <i class="fas fa-check-circle"></i> <span th:text="${success}"></span>
+            </div>
+            
+            <form th:action="@{/login}" method="post">
+                <div class="form-group">
+                    <label class="form-label" for="email">
+                        <i class="fas fa-at"></i> Email Address
+                    </label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="password">
+                        <i class="fas fa-key"></i> Password
+                    </label>
+                    <input type="password" id="password" name="password" class="form-input" placeholder="Enter your password" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-arrow-right"></i> Access Dashboard
+                </button>
+            </form>
+            
+            <div style="text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0;">
+                <p style="color: #718096;">New to RideFlow? <a th:href="@{/register}" class="gradient-text" style="font-weight: 600; text-decoration: none;">Create Account</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journey Archive - RideFlow</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script th:src="@{/js/main.js}" defer></script>
+</head>
+<body>
+    <nav class="navbar fade-in">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-route"></i> RideFlow
+            </div>
+            <ul class="nav-links">
+                <li><a th:href="@{/dashboard}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a th:href="@{/booking/new}"><i class="fas fa-plus-circle"></i> New Ride</a></li>
+                <li><a th:href="@{/logout}"><i class="fas fa-sign-out-alt"></i> Sign Out</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card fade-in">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-map-marked-alt"></i> Journey Archive</h2>
+                <p style="color: #718096; margin-top: 0.5rem;">Your complete travel history and trip analytics</p>
+            </div>
+            
+            <div th:if="${bookings.empty}" style="text-align: center; padding: 3rem;">
+                <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+                    <i class="fas fa-route" style="font-size: 4rem; margin-bottom: 1.5rem;"></i>
+                </div>
+                <h3 style="color: #2d3748; margin-bottom: 1rem;">Your Journey Begins Here</h3>
+                <p style="color: #718096; margin-bottom: 2rem;">Start exploring with RideFlow - your first adventure awaits!</p>
+                <a th:href="@{/booking/new}" class="btn btn-primary pulse"><i class="fas fa-rocket"></i> Launch First Journey</a>
+            </div>
+            
+            <div th:if="${!bookings.empty}">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-barcode"></i> Trip ID</th>
+                            <th><i class="fas fa-location-arrow"></i> Origin</th>
+                            <th><i class="fas fa-map-pin"></i> Destination</th>
+                            <th><i class="fas fa-road"></i> Distance</th>
+                            <th><i class="fas fa-coins"></i> Fare</th>
+                            <th><i class="fas fa-traffic-light"></i> Status</th>
+                            <th><i class="fas fa-clock"></i> Timestamp</th>
+                            <th><i class="fas fa-star"></i> Feedback</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="booking : ${bookings}">
+                            <td th:text="${booking.id}"></td>
+                            <td th:text="${booking.pickupLocation}"></td>
+                            <td th:text="${booking.dropLocation}"></td>
+                            <td th:text="${booking.distance} + ' km'"></td>
+                            <td th:text="'₹' + ${booking.fare}"></td>
+                            <td>
+                                <span th:class="'status status-' + ${booking.status.name().toLowerCase()}" 
+                                      th:text="${booking.status}"></span>
+                            </td>
+                            <td th:text="${#temporals.format(booking.bookingTime, 'dd-MM-yyyy HH:mm')}"></td>
+                            <td>
+                                <a th:if="${booking.status.name() == 'COMPLETED'}" 
+                                   th:href="@{/feedback/new/{id}(id=${booking.id})}" 
+                                   class="btn btn-success" style="padding: 8px 16px; font-size: 0.85rem; border-radius: 20px;">
+                                    <i class="fas fa-thumbs-up"></i> Review
+                                </a>
+                                <span th:if="${booking.status.name() != 'COMPLETED'}" 
+                                      class="status status-pending" style="font-size: 0.75rem;">
+                                    <i class="fas fa-hourglass-half"></i> Active
+                                </span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Feedback - Cab Booking System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-taxi"></i> CabBook
+            </div>
+            <ul class="nav-links">
+                <li><a th:href="@{/dashboard}">Dashboard</a></li>
+                <li><a th:href="@{/logout}">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title"><i class="fas fa-star"></i> All Customer Feedback</h2>
+            </div>
+            
+            <div th:if="${feedbacks.empty}" style="text-align: center; padding: 2rem;">
+                <i class="fas fa-comment-slash" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                <h3>No feedback available</h3>
+                <p>No customer feedback has been submitted yet.</p>
+            </div>
+            
+            <div th:if="${!feedbacks.empty}">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-hashtag"></i> Booking ID</th>
+                            <th><i class="fas fa-user"></i> Customer</th>
+                            <th><i class="fas fa-user-tie"></i> Driver</th>
+                            <th><i class="fas fa-star"></i> Rating</th>
+                            <th><i class="fas fa-comment"></i> Comment</th>
+                            <th><i class="fas fa-calendar"></i> Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="feedback : ${feedbacks}">
+                            <td th:text="${feedback.booking.id}"></td>
+                            <td th:text="${feedback.booking.user.name}"></td>
+                            <td th:text="${feedback.booking.driver?.name ?: 'N/A'}"></td>
+                            <td>
+                                <div class="rating-display">
+                                    <span th:each="i : ${#numbers.sequence(1, 5)}">
+                                        <i th:class="${i <= feedback.rating} ? 'fas fa-star' : 'far fa-star'" 
+                                           th:style="${i <= feedback.rating} ? 'color: #ffc107;' : 'color: #e9ecef;'"></i>
+                                    </span>
+                                    <span th:text="'(' + ${feedback.rating} + '/5)'" style="margin-left: 5px; color: #666;"></span>
+                                </div>
+                            </td>
+                            <td th:text="${feedback.comment ?: 'No comment'}"></td>
+                            <td th:text="${#temporals.format(feedback.feedbackTime, 'dd-MM-yyyy HH:mm')}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

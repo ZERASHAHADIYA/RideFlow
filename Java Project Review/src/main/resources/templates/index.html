@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideFlow - Premium Transportation Services</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script th:src="@{/js/main.js}" defer></script>
+</head>
+<body>
+    <nav class="navbar fade-in">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-route"></i> RideFlow
+            </div>
+            <ul class="nav-links">
+                <li><a th:href="@{/}"><i class="fas fa-home"></i> Home</a></li>
+                <li><a th:href="@{/login}"><i class="fas fa-sign-in-alt"></i> Sign In</a></li>
+                <li><a th:href="@{/register}"><i class="fas fa-user-plus"></i> Join Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero fade-in">
+        <div class="container">
+            <h1><i class="fas fa-road"></i> Experience RideFlow</h1>
+            <p>Premium transportation services with intelligent routing, seamless booking, and exceptional customer experience</p>
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a th:href="@{/register}" class="btn btn-primary pulse"><i class="fas fa-rocket"></i> Start Your Journey</a>
+                <a th:href="@{/login}" class="btn btn-secondary glass-effect"><i class="fas fa-sign-in-alt"></i> Member Login</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="features">
+            <div class="feature fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Enterprise Security</h3>
+                <p>Multi-layered authentication system with role-based access control for enhanced security</p>
+            </div>
+            
+            <div class="feature fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-location-arrow"></i>
+                </div>
+                <h3>Instant Booking</h3>
+                <p>Streamlined booking process with intelligent location detection and route optimization</p>
+            </div>
+            
+            <div class="feature fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>AI-Powered Pricing</h3>
+                <p>Advanced algorithms for transparent, distance-based fare calculation with real-time adjustments</p>
+            </div>
+            
+            <div class="feature fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-satellite-dish"></i>
+                </div>
+                <h3>Live Tracking</h3>
+                <p>GPS-enabled real-time vehicle tracking with ETA predictions and route monitoring</p>
+            </div>
+            
+            <div class="feature fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Journey Analytics</h3>
+                <p>Comprehensive trip history with detailed analytics, payment records, and performance insights</p>
+            </div>
+            
+            <div class="feature fade-in">
+                <div class="feature-icon">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <h3>Quality Assurance</h3>
+                <p>Advanced feedback system with rating analytics to continuously improve service excellence</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
